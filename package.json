@@ -1,0 +1,20 @@
+{
+  "name": "youtubeai",
+  "version": "1.0.0",
+  "description": "Render-ready YouTube Transcript API using official YouTube Data API and OAuth.",
+  "main": "server.js",
+  "scripts": {
+    "auth": "node auth.js",
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "googleapis": "^140.0.1"
+  }
+}

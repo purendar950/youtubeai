@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Transcript API Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 40px auto; padding: 0 16px; line-height: 1.5; }
+    input, select, button { padding: 10px; font-size: 16px; margin: 6px 0; }
+    input { width: min(100%, 560px); }
+    button { cursor: pointer; }
+    pre { background: #111; color: #eee; padding: 16px; white-space: pre-wrap; overflow: auto; border-radius: 8px; min-height: 160px; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Transcript API Test</h1>
+  <p>Paste a YouTube video URL or video ID.</p>
+  <input id="videoInput" placeholder="https://www.youtube.com/watch?v=VIDEO_ID" />
+  <br />
+  <select id="format"><option value="text">Text</option><option value="srt">SRT</option><option value="json">JSON</option></select>
+  <input id="lang" value="en" placeholder="Language, e.g. en" style="width: 120px" />
+  <button onclick="getTranscript()">Get Transcript</button>
+  <pre id="output">Result will appear here...</pre>
+  <script>
+    async function getTranscript() {
+      const input = document.getElementById("videoInput").value.trim();
+      const format = document.getElementById("format").value;
+      const lang = document.getElementById("lang").value.trim() || "en";
+      const output = document.getElementById("output");
+      output.textContent = "Loading...";
+      try {
+        const response = await fetch(`/api/transcript?videoId=${encodeURIComponent(input)}&lang=${encodeURIComponent(lang)}&format=${encodeURIComponent(format)}`);
+        const data = await response.json();
+        output.textContent = format === "json" ? JSON.stringify(data, null, 2) : (data.transcript || data.error || JSON.stringify(data, null, 2));
+      } catch (error) { output.textContent = "Request failed: " + error.message; }
+    }
+  </script>
+</body>
+</html>
